@@ -37,4 +37,17 @@ public class TransactionDemoService {
             System.out.println("Exception caught in outer service");
         }
     }
+
+    @Transactional(propagation = Propagation.REQUIRED)
+    public void executeRequiresNew(Long outerProductId, Long innerProductId) {
+        /* T1 starts */
+        Product outerProduct = productRepository.findById(outerProductId).orElseThrow();
+        outerProduct.setPrice(new BigDecimal("70000"));
+        productRepository.saveAndFlush(outerProduct);
+        /* Calling another spring managed bean*/
+        /* T1 suspended, T2 starts */
+        workerService.updateProductRequiredNew(innerProductId);
+        /* T2 commited, T1 resumes */
+        throw new RuntimeException("Outer Transaction Failed.");
+    }
 }

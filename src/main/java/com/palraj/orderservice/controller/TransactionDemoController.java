@@ -20,4 +20,11 @@ public class TransactionDemoController {
         transactionDemoService.execute(outerId, innerId);
         return ResponseEntity.ok("Transaction completed");
     }
+
+    @PutMapping("/requires-new/{outerId}/{innerId}")
+    public ResponseEntity<String> testRequiredNew(@PathVariable Long outerId, @PathVariable Long innerId) {
+        transactionDemoService.executeRequiresNew(outerId, innerId);
+        return ResponseEntity.ok("Transaction completed");
+    }
+
 }

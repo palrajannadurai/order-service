@@ -33,4 +33,13 @@ public class TransactionWorkerService {
         productRepository.saveAndFlush(product);
         throw new RuntimeException("Inner txn failed");
     }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void updateProductRequiredNew(Long productId) {
+        Product product = productRepository
+                .findById(productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + productId));
+        product.setPrice(new BigDecimal("80000"));
+        productRepository.saveAndFlush(product);
+    }
 }
