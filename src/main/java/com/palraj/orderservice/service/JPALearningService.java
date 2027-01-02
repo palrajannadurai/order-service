@@ -1,6 +1,7 @@
 
 package com.palraj.orderservice.service;
 
+import com.palraj.orderservice.models.Customer;
 import com.palraj.orderservice.models.Order;
 import com.palraj.orderservice.repository.OrderRepository;
 import jakarta.persistence.EntityManager;
@@ -207,7 +208,7 @@ public class JPALearningService {
         /* STEP 1: Create new entity */
         Order newOrder = new Order();
 
-        newOrder.setCustomerId(101L);
+        newOrder.setCustomer(new Customer());
         newOrder.setTotalAmount(new BigDecimal("1500.00"));
 
         /* STEP 2: Persist new entity */
